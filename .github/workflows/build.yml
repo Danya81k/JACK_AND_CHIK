@@ -1,0 +1,24 @@
+name: Dreamcast Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare environment
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential git make
+
+      - name: Download KallistiOS
+        run: |
+          git clone --depth 1 https://github.com/KallistiOS/KallistiOS.git kos
+
+      - name: Check project files
+        run: |
+          unzip -l Jack_and_Chick_Adventure_Dreamcast_source_v0.4.zip
